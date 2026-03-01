@@ -1,0 +1,31 @@
+import { ValidationOptions, registerDecorator } from 'class-validator'
+import { EntityId } from 'src/core/constants/id'
+import { validate as uuidValidate } from 'uuid'
+
+export function IsEntityId(validationOptions?: ValidationOptions) {
+  return function (obj: object, propertyName: string) {
+    registerDecorator({
+      name: 'isEntityId',
+      target: obj.constructor,
+      propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any) {
+          if (EntityId === 'uuid') {
+            return validateString(value)
+          } else if (EntityId === 'increment') {
+            return validateNumber(value)
+          }
+          return false
+        },
+        defaultMessage: () => 'Invalid Id',
+      },
+    })
+  }
+}
+
+const validateString = (val: any) =>
+  typeof val === 'string' && uuidValidate(val)
+
+const validateNumber = (val: any) =>
+  typeof val === 'number' && Number.isInteger(val) && val > 0

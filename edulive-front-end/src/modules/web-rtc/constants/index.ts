@@ -1,0 +1,30 @@
+export const socketEvents = {
+  SEND_OFFER: 'send_connection_offer',
+  ANSWER: 'answer',
+  SEND_CANDIDATE: 'send_candidate',
+  JOIN_ROOM: 'join_room',
+  SEND_ANSWER: 'send_answer',
+  UPDATE_STREAM: 'update_stream',
+  CREATE_ROOM: 'create_room',
+  REQUEST_SHARE_SCREEN: 'request_share_screen',
+  APPROVE_SHARE_SCREEN: 'approve_share_screen',
+  START_SHARE_SCREEN: 'start_share_screen',
+  STOP_SHARE_SCREEN: 'stop_share_screen',
+  SEND_MESSAGE: 'send_message',
+} as const
+
+export const socketListeners = {
+  UPDATE_STREAM: 'update_stream',
+  PEER_DISCONNECTED: 'peer_disconnected',
+  NEW_PEER: 'new_peer',
+  RECEIVE_OFFER: 'receive_offer',
+  RECEIVE_ANSWER: 'receive_answer',
+  RECEIVE_CANDIDATE: 'receive_candidate',
+  CONNECT: 'connect',
+  UNAUTHORIZED: 'unauthorized',
+  START_SHARE_SCREEN: 'start_share_screen',
+  ROOM_CLOSED: 'room_closed',
+  ROOM_CREATED: 'room_created',
+  REQUEST_SHARE_SCREEN: 'request_share_screen',
+  NEW_MESSAGE: 'new_message',
+} as const

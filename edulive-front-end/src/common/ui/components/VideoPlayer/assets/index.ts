@@ -1,0 +1,8 @@
+export { default as MuteIcon } from './mute.svg?react'
+export { default as PauseCircleIcon } from './pause-circle.svg?react'
+export { default as PauseIcon } from './pause.svg?react'
+export { default as PlayCircleIcon } from './play-circle.svg?react'
+export { default as PlayIcon } from './play.svg?react'
+export { default as UnmuteIcon } from './unmute.svg?react'
+export { default as FullscreenIcon } from './fullscreen.svg?react'
+export { default as ExitFullscreenIcon } from './exit-fullscreen.svg?react'

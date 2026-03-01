@@ -1,0 +1,5 @@
+export * from './ioc/teacher.ioc'
+export * from './ui/layouts/become-teacher-layout'
+export * from './ui/layouts/teacher-layout'
+export * from './ui/routes/become-teacher-routes'
+export * from './ui/routes/teacher-routes'

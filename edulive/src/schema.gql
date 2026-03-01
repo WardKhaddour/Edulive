@@ -1,0 +1,340 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  phoneNumber: String!
+  role: String!
+  website: String
+  linkedin: String
+  x: String
+  youtube: String
+  isTeacher: Boolean!
+  avatar: [String!]!
+  description: String
+  emailVerified: Boolean
+  phoneVerified: Boolean
+  twoFaEnabled: Boolean
+}
+
+type AuthResponse {
+  user: User!
+  accessToken: String!
+  refreshToken: String!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  icon: [String!]!
+}
+
+type ReviewType {
+  id: ID!
+  user: User!
+  course: CourseType!
+  rating: Float!
+  comment: String
+}
+
+type Lesson {
+  id: ID!
+  name: String!
+  order: Float!
+  path: [String!]!
+}
+
+type Folder {
+  id: ID!
+  name: String!
+  order: Float!
+  lessons: [Lesson!]
+}
+
+type LiveLesson {
+  id: ID!
+  name: String!
+  date: DateScalar!
+  time: DateScalar!
+  duration: Float!
+}
+
+"""Date scalar type"""
+scalar DateScalar
+
+type CourseType {
+  id: ID!
+  name: String!
+  authorId: String!
+  price: Float!
+  cover: [String!]!
+  intro: [String!]!
+  description: String!
+  totalReviews: Float!
+  rate: Float!
+  type: String!
+  isEnrolled: Boolean
+  isAddedToCart: Boolean
+}
+
+type PopulatedCourseType {
+  id: ID
+  name: String
+  authorId: String
+  price: Float
+  cover: [String!]
+  intro: [String!]
+  description: String
+  totalReviews: Float
+  rate: Float
+  type: String
+  isEnrolled: Boolean
+  isAddedToCart: Boolean
+  author: User!
+  categories: [Category!]!
+  reviews: [ReviewType!]!
+  details: CourseDetails!
+}
+
+union CourseDetails = RegularCourseDetailsType | LiveCourseDetailsType
+
+type RegularCourseDetailsType {
+  folders: [Folder!]
+}
+
+type LiveCourseDetailsType {
+  id: String!
+  lessons: [LiveLesson!]!
+  capacity: Float!
+  totalRegisteredStudents: Float!
+}
+
+type CartType {
+  id: ID!
+  user: User!
+  courses: [PopulatedCourseType!]!
+}
+
+type EnrollmentType {
+  course: CourseType!
+  user: User!
+}
+
+type ReportType {
+  id: ID!
+  user: User!
+  course: CourseType!
+  message: String!
+  createdAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Query {
+  hello: String!
+  userData: User
+  categories: [Category!]!
+  allCourses(filter: CoursesFilter): [PopulatedCourseType!]!
+  enrolledCourses: [PopulatedCourseType!]!
+  course(id: String!): PopulatedCourseType!
+  cart: CartType
+  folder(folderId: String!): Folder!
+  lesson(lessonId: String!): Lesson!
+  userReports: [ReportType!]!
+  courseReports(courseId: ID!): [ReportType!]!
+  allReports: [ReportType!]!
+  reviews(data: GetReviewsInput!): [ReviewType!]!
+  liveLessons(courseId: String!): [LiveLesson!]!
+  liveLesson(liveLessonId: String!): LiveLesson!
+}
+
+input CoursesFilter {
+  categories: [ID!] = []
+  author: ID
+  search: String
+}
+
+input GetReviewsInput {
+  courseId: ID!
+}
+
+type Mutation {
+  becomeTeacher(teacher: BecomeTeacherInput!): User!
+  login(userCredentials: LoginInput!): AuthResponse!
+  register(userData: RegisterInput!): AuthResponse!
+  refreshToken(refreshToken: String!): AuthResponse!
+  createCategory(categoryData: CreateCategoryInput!): Category!
+  updateCategory(categoryData: UpdateCategoryInput!): Category
+  deleteCategory(categoryData: DeleteCategoryInput!): Category
+  createCourse(course: CreateCourseInput!): CourseType!
+  updateCourse(course: UpdateCourseInput!): CourseType!
+  deleteCourse(course: CourseIdInput!): Boolean!
+  draftCourse(course: CourseIdInput!): CourseType!
+  toggleSubscribeCourse(data: SubscriptionInput!): Boolean!
+  toggleSubscribeTeacher(data: SubscriptionInput!): Boolean!
+  addToCart(cart: UpdateCartInput!): CartType!
+  removeFromCart(cart: UpdateCartInput!): CartType!
+  clearCart: CartType!
+  createFolder(folder: CreateFolderInput!): Folder!
+  updateFolder(folder: UpdateFolderInput!): Folder!
+  deleteFolder(folder: DeleteFolderInput!): Boolean!
+  createLesson(lesson: CreateLessonInput!): Lesson!
+  deleteLesson(lesson: DeleteLessonInput!): Boolean!
+  buyCart: [EnrollmentType!]!
+  enrollInCourse(course: RegisterInCourseInput!): [EnrollmentType!]!
+  createReport(report: CreateReportInput!): ReportType!
+  addReview(review: AddReviewInput!): ReviewType!
+  updateReview(review: UpdateReviewInput!): ReviewType!
+  deleteReview(review: DeleteReviewInput!): ReviewType!
+  createLiveLesson(liveLesson: CreateLiveLessonInput!): LiveLesson!
+  deleteLiveLesson(liveLesson: DeleteLiveLessonInput!): Boolean!
+}
+
+input BecomeTeacherInput {
+  firstName: String
+  lastName: String
+  email: String
+  phoneNumber: String
+  avatar: Upload
+  description: String!
+  website: String
+  youtube: String
+  linkedin: String
+  x: String
+}
+
+"""File upload scalar type"""
+scalar Upload
+
+input LoginInput {
+  identifier: String!
+  password: String!
+}
+
+input RegisterInput {
+  firstName: String!
+  lastName: String!
+  email: String!
+  password: String!
+  phoneNumber: String!
+  avatar: Upload
+}
+
+input CreateCategoryInput {
+  name: String!
+  icon: Upload!
+}
+
+input UpdateCategoryInput {
+  id: ID!
+  name: String
+  icon: Upload
+}
+
+input DeleteCategoryInput {
+  id: ID!
+}
+
+input CreateCourseInput {
+  name: String!
+  price: Float!
+  categories: [ID!]!
+  cover: Upload!
+  description: String!
+  intro: Upload!
+  options: CourseOptionsType
+}
+
+input CourseOptionsType {
+  capacity: Float!
+}
+
+input UpdateCourseInput {
+  id: ID!
+  name: String
+  price: Float
+  categories: [ID!]
+  cover: Upload!
+}
+
+input CourseIdInput {
+  id: ID!
+}
+
+input SubscriptionInput {
+  observerId: ID!
+  subjectId: ID!
+}
+
+input UpdateCartInput {
+  courseId: ID!
+}
+
+input CreateFolderInput {
+  name: String!
+  course: ID!
+}
+
+input UpdateFolderInput {
+  id: ID!
+  course: ID!
+  name: String!
+}
+
+input DeleteFolderInput {
+  id: ID!
+}
+
+input CreateLessonInput {
+  name: String!
+  folder: String!
+  file: Upload!
+}
+
+input DeleteLessonInput {
+  id: ID!
+}
+
+input RegisterInCourseInput {
+  courseId: String
+}
+
+input CreateReportInput {
+  courseId: ID!
+  message: String!
+}
+
+input AddReviewInput {
+  courseId: ID!
+  comment: String!
+  rating: Float!
+}
+
+input UpdateReviewInput {
+  reviewId: ID!
+  comment: String!
+  rating: Float!
+}
+
+input DeleteReviewInput {
+  reviewId: ID!
+}
+
+input CreateLiveLessonInput {
+  name: String!
+  course: String!
+  date: DateTime!
+  time: DateTime!
+  duration: Float!
+}
+
+input DeleteLiveLessonInput {
+  id: ID!
+}
