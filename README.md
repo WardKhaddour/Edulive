@@ -5,16 +5,14 @@
 ## Overview
 
 EduLive is a full-stack e-learning platform that combines **recorded
-courses** and **live interactive sessions** within a scalable,
-production-ready architecture.
+courses** and **live interactive sessions**.
 
 The system is built using:
 
 - Clean Architecture
-- CQRS (Command Query Responsibility Segregation)
 - SOLID Principles
 - Dependency Injection
-- Modular Domain-driven structure
+- Modular structure
 
 Designed for maintainability, scalability, and real-time interaction.
 
@@ -139,7 +137,6 @@ The project follows Clean Architecture layering:
 - HLS for Apple ecosystem compatibility
 - MPEG-DASH for cross-platform adaptive streaming
 - Segmented media delivery
-- Bandwidth-aware quality switching
 
 ### WebRTC Flow
 
@@ -193,19 +190,6 @@ CI/CD enabled through GitHub integration.
 
 ---
 
-## Scalability Vision
-
-Planned improvements:
-
-- Microservices migration
-- Horizontal scaling
-- CDN optimization for streaming
-- AI-powered recommendations
-- Advanced analytics dashboard
-- Event-driven architecture expansion
-
----
-
 ## Design Goals
 
 - Maintainable long-term architecture
@@ -214,12 +198,4 @@ Planned improvements:
 - High security standards
 - Framework-independent core logic
 
----
 
-## Live Demo
-
-https://edulive.vercel.app
-
----
-
-Built for real-world scalability and clean engineering standards.
